@@ -24,18 +24,19 @@ class Colleges(Base):
 
         session.add(college)
         session.commit()
-        session.refresh()
+        session.refresh(college)
 
         return college.to_dict()
 
     @classmethod 
     def get_all(cls, session: Session):
         colleges = session.scalars(select(cls)).all()
-        return {
+        return [
             college.to_dict()
             for college in colleges
-        }
+        ]
 
+    @classmethod
     def get_by_code(cls, session: Session, college_code: str):
         selected_college = selected_college = session.scalars(
             select(cls).where(cls.college_code == college_code)
@@ -44,11 +45,12 @@ class Colleges(Base):
         if selected_college is None: 
             return None
 
-        return selected_college.to_dict()
+        # return selected_college.to_dict()
+        return selected_college
 
-    def update(self, session: Session, college_name: str):
+    def update(self, session: Session, college_code: str = None, college_name: str = None):
+        self.college_code = college_code
         self.college_name = college_name
-        session.add(college_name)
         session.commit()
         session.refresh(self)
 
