@@ -15,47 +15,47 @@ class Colleges(Base):
         back_populates="colleges"
     )
 
-    @classmethod 
-    def create(cls, session: Session, college_code: str, college_name: str):
-        college = cls(
-            college_code= college_code, 
-            college_name= college_name
-        )
+    # @classmethod 
+    # def create(cls, session: Session, college_code: str, college_name: str):
+    #     college = cls(
+    #         college_code= college_code, 
+    #         college_name= college_name
+    #     )
 
-        session.add(college)
-        session.commit()
-        session.refresh(college)
+    #     session.add(college)
+    #     session.commit()
+    #     session.refresh(college)
 
-        return college.to_dict()
+    #     return college.to_dict()
 
-    @classmethod 
-    def get_all(cls, session: Session):
-        colleges = session.scalars(select(cls)).all()
-        return [
-            college.to_dict()
-            for college in colleges
-        ]
+    # @classmethod 
+    # def get_all(cls, session: Session):
+    #     colleges = session.scalars(select(cls)).all()
+    #     return [
+    #         college.to_dict()
+    #         for college in colleges
+    #     ]
 
-    @classmethod
-    def get_by_code(cls, session: Session, college_code: str):
-        selected_college = selected_college = session.scalars(
-            select(cls).where(cls.college_code == college_code)
-        ).first()
+    # @classmethod
+    # def get_by_code(cls, session: Session, college_code: str):
+    #     selected_college = selected_college = session.scalars(
+    #         select(cls).where(cls.college_code == college_code)
+    #     ).first()
 
-        if selected_college is None: 
-            return None
+    #     if selected_college is None: 
+    #         return None
 
-        # return selected_college.to_dict()
-        return selected_college
+    #     # return selected_college.to_dict()
+    #     return selected_college
 
-    def update(self, session: Session, college_code: str = None, college_name: str = None):
-        self.college_code = college_code
-        self.college_name = college_name
-        session.commit()
-        session.refresh(self)
+    # def update(self, session: Session, college_code: str = None, college_name: str = None):
+    #     self.college_code = college_code
+    #     self.college_name = college_name
+    #     session.commit()
+    #     session.refresh(self)
 
-        return self
+    #     return self
 
-    def delete(self, session: Session):
-        session.delete(self)
-        session.commit()
+    # def delete(self, session: Session):
+    #     session.delete(self)
+    #     session.commit()
