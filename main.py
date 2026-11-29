@@ -10,20 +10,22 @@ def colleges_crud_ops():
 2.) Update a college detail
 3.) Delete a college
 4.) Back
-    
-Please enter the number only:
-    ''')
+Please enter the number only:''')
             crud_input = str(input("> ")).strip()
 
             match crud_input:
                 case "1":
                       while True:
-                            print("Enter College Codes")
-                            code_input = str(input("> ")).strip()
-                            if code_input == None: return
-                            print("Entr College Name")
-                            name_input = str(input("> ")).strip()
-                            if name_input == None: return
+                            while True:
+                                print("Enter College Codes")
+                                code_input = str(input("> ")).strip()
+                                if not code_input: print("Code could not be blank")
+                                else: break
+                            while True:
+                                print("Enter College Name")
+                                name_input = str(input("> ")).strip()
+                                if not name_input:print("Name could not be blank")
+                                else: break
                             
                             with session_local() as session: 
                                 college = Colleges.create(session, code_input, name_input)
@@ -135,9 +137,7 @@ def main():
 2.) Departments
 3.) Programs
 4.) Exit
-
-Please enter the number only:
-''')
+Please enter the number only:''')
 
         user_input = str(input(">  ")).strip()
         match user_input: 
