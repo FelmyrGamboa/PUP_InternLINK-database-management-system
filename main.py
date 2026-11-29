@@ -17,18 +17,20 @@ Please enter the number only:''')
                 case "1":
                       while True:
                             while True:
-                                print("Enter College Codes")
+                                print("Enter College Codes (use 0 to Cancel)")
                                 code_input = str(input("> ")).strip()
-                                if not code_input: print("Code could not be blank")
+                                if code_input == "0": break
+                                elif not code_input: print("Code could not be blank")
                                 else: break
                             while True:
-                                print("Enter College Name")
+                                print("Enter College Name (use 0 to Cancel)")
                                 name_input = str(input("> ")).strip()
-                                if not name_input:print("Name could not be blank")
+                                if name_input == "0": break
+                                elif not name_input:print("Name could not be blank")
                                 else: break
                             
                             with session_local() as session: 
-                                college = Colleges.create(session, code_input, name_input)
+                                college = Colleges.create(session, college_code=code_input, college_name=name_input)
 
                                 print("==================================================")
                                 print(f"The College {name_input} was  successfully added.")
@@ -41,7 +43,8 @@ Please enter the number only:''')
                             colleges = Colleges.get_all(session)
 
                             for idx, college in enumerate(colleges):
-                                    print(f"{idx + 1}. {college["college_name"]}")
+                                    # print(f"{idx + 1}. {college["college_code"]} - {college["college_name"]}")
+                                    print(f"{idx + 1}. {college.college_code} - {college.college_name}")
 
                             print("0. Back")
                             print("Select a college to modify")
@@ -53,9 +56,8 @@ Please enter the number only:''')
                                     elif 0 <= selected_idx < len(colleges):
                                         select_college = colleges[selected_idx]
                                          
-                                        selected_college = Colleges.get_by_code(session, select_college["college_code"])
+                                        selected_college = Colleges.get_by_code(session, select_college.college_code)
                                         updated_code = input(f"Enter updated code ({selected_college.college_code}): ").strip()
-
                                         updated_name = input(f"Enter updated name ({selected_college.college_name}): ").strip()
 
                                         # Preserve existing values if input is empty
@@ -78,7 +80,7 @@ Please enter the number only:''')
                             colleges = Colleges.get_all(session)
 
                             for idx, college in enumerate(colleges):
-                                    print(f"{idx + 1}. {college["college_name"]}")
+                                    print(f"{idx + 1}. {college.college_name}")
 
                             print("Enter the number of the college to delete.")
                             select_input = str(input("> ")).strip()
@@ -87,7 +89,7 @@ Please enter the number only:''')
 
                                     if 0 <= selected_idx < len(colleges):
                                         select_college = colleges[selected_idx]
-                                        selected_college = Colleges.get_by_code(session, select_college["college_code"])
+                                        selected_college = Colleges.get_by_code(session, select_college.college_code)
 
                                         print("==================================================")
                                         print(f"Deleted {selected_college.college_code} - {selected_college.college_name}")
