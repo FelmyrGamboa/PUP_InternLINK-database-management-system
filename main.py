@@ -2,9 +2,6 @@ from sqlalchemy import select
 from database import session_local
 from models import *
 
-
-
-
 def colleges_crud_ops():
     while True:
             print('''
@@ -31,77 +28,104 @@ Please enter the number only:
                             with session_local() as session: 
                                 college = Colleges.create(session, code_input, name_input)
 
+                                print("==================================================")
                                 print(f"The College {name_input} was  successfully added.")
+                                print("==================================================")
                                 break
-                    #   with session_local() as session: 
-                    #        college = Colleges.create(
-                    #             session,          
-                    #             "CE", 
-                    #             "College of Engineering"
-                    #        )
+ 
                 case "2":
-                      with session_local() as session: 
-                           colleges = Colleges.get_all(session)
+                      while True:
+                        with session_local() as session: 
+                            colleges = Colleges.get_all(session)
 
-                           for idx, college in enumerate(colleges):
-                                print(f"{idx + 1}. {college["college_name"]}")
+                            for idx, college in enumerate(colleges):
+                                    print(f"{idx + 1}. {college["college_name"]}")
 
-                           print("Select a college to modify")
-                           select_input = str(input("> ")).strip()
-                           if select_input.isdigit():
-                                selected_idx = int(select_input) - 1
+                            print("0. Back")
+                            print("Select a college to modify")
+                            select_input = str(input("> ")).strip()
+                            if select_input.isdigit():
+                                    selected_idx = int(select_input) - 1
 
-                                if 0 <= selected_idx < len(colleges):
-                                    selected_college = colleges[selected_idx] 
-                                    with session_local() as session: 
-                                        selected_college = Colleges.get_by_code(session, selected_college["college_code"])
+                                    if select_input == "0": break
+                                    elif 0 <= selected_idx < len(colleges):
+                                        select_college = colleges[selected_idx]
+                                         
+                                        selected_college = Colleges.get_by_code(session, select_college["college_code"])
+                                        updated_code = input(f"Enter updated code ({selected_college.college_code}): ").strip()
 
-                                        if selected_college: college.update(session, selected_college)
-                                        else: print("College not found.")
+                                        updated_name = input(f"Enter updated name ({selected_college.college_name}): ").strip()
 
-                                else: print("Invalid selection.")
-                           else: print("Please enter a valid number.")
+                                        # Preserve existing values if input is empty
+                                        updated_code = updated_code or selected_college.college_code
+                                        updated_name = updated_name or selected_college.college_name
 
-                        # with session_local() as session:
-                        #      college = Colleges.get_by_code(session,  "CE")
-                                
-                        #      if college : 
-                        #           college.update(session, "CoE")
-                case "3": 
-                        with session_local() as sessions:
-                            college = Colleges.get_by_code(session, "CoE")
+                                        selected_college.update(session, updated_code, updated_name)
 
-                            if college:
-                                college.delete(session)
+                                        print("==================================================")
+                                        print("College successfully updated!")
+                                        print("==================================================")
+                                        break
+
+                                    else: print("Invalid selection.")
+                            else: print("Please enter a valid number.")
+
+                case "3":
+                    while True:
+                        with session_local() as session: 
+                            colleges = Colleges.get_all(session)
+
+                            for idx, college in enumerate(colleges):
+                                    print(f"{idx + 1}. {college["college_name"]}")
+
+                            print("Enter the number of the college to delete.")
+                            select_input = str(input("> ")).strip()
+                            if select_input.isdigit():
+                                    selected_idx = int(select_input) - 1
+
+                                    if 0 <= selected_idx < len(colleges):
+                                        select_college = colleges[selected_idx]
+                                        selected_college = Colleges.get_by_code(session, select_college["college_code"])
+
+                                        print("==================================================")
+                                        print(f"Deleted {selected_college.college_code} - {selected_college.college_name}")
+                                        print("==================================================")
+
+                                        if selected_college: selected_college.delete(session)
+                                        break
+                                    else: print("College not found.")
+                            else: print("Invalid selection.")
                 case "4": 
                       break
                 case _: 
                       print("> CHOICE NOT FOUND PLEASE TRY AGAIN.")
                     
 def depts_crud_ops():
-    while True:
-            print('''
-====== CRUD OPERATIONS FOR DEPARTMENTS ======
-1.) Add a new department
-2.) Update a department detail
-3.) Delete a department
-4.) Back
+     print("Coming soon.....")
+#     while True:
+#             print('''
+# ====== CRUD OPERATIONS FOR DEPARTMENTS ======
+# 1.) Add a new department
+# 2.) Update a department detail
+# 3.) Delete a department
+# 4.) Back
     
-Please enter the number only:
-    ''')
+# Please enter the number only:
+#     ''')
 
 
 def programs_crud_ops():
-    while True:
-            print('''
-====== CRUD OPERATIONS FOR PROGRAMS ======
-1.) Add a new program
-2.) Update a program detail
-3.) Delete a program
-4.) Back
+    print("Coming soon.....")
+#     while True:
+#              print('''
+# # ====== CRUD OPERATIONS FOR PROGRAMS ======
+# # 1.) Add a new program
+# # 2.) Update a program detail
+# # 3.) Delete a program
+# # 4.) Back
     
-Please enter the number only:
-    ''')
+# # Please enter the number only:
+#     ''')
 
 def main():
     while True:
