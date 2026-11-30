@@ -1,5 +1,11 @@
 # PUP_InternLINK-database-management-system SETUP NOTES
 
+## Dependencies needed 
+- Python 
+- MySQL
+- MySQL Workbench 
+- HeidiSQL *(optional for easier database management)*
+
 ## How to setup the environment
 
 - Create a virtual environment
