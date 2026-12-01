@@ -1,5 +1,5 @@
 from typing import TYPE_CHECKING
-from sqlalchemy import String, select
+from sqlalchemy import CHAR, String, select
 from sqlalchemy.orm import Mapped, mapped_column, relationship, Session
 from database import Base
 
@@ -9,8 +9,8 @@ if TYPE_CHECKING:
 class Colleges(Base): 
     __tablename__ = "colleges"
 
-    college_code : Mapped[str] = mapped_column(String(20), primary_key=True)
-    college_name : Mapped[str] = mapped_column(String(150), nullable=False)
+    college_code : Mapped[str] = mapped_column(CHAR(10), primary_key=True)
+    college_name : Mapped[str | None] = mapped_column(String(150), nullable=True)
     departments : Mapped[list["Departments"]] = relationship(
         back_populates="colleges"
     )

@@ -35,7 +35,16 @@ class Base (DeclarativeBase):
 
     @classmethod
     def get_by_code(cls, session: Session, college_code: str):
-        return session.scalars(select(cls).where(cls.college_code == college_code)).first(  )
+        # Kept for the existing college CRUD flow. For other models, use
+        # get_by_primary_key() so callers do not need a college-specific field.
+        return cls.get_by_primary_key(session, college_code)
+
+    @classmethod
+    def get_by_primary_key(cls, session: Session, value):
+        primary_key = cls.__mapper__.primary_key
+        if len(primary_key) != 1:
+            raise ValueError(f"{cls.__name__} has a composite primary key")
+        return session.scalars(select(cls).where(primary_key[0] == value)).first()
         # selected_college = selected_college = session.scalars(
         #     select(cls).where(cls.college_code == college_code)
         # ).first()
@@ -53,6 +62,7 @@ class Base (DeclarativeBase):
         session.add(record)
         session.commit()
         session.refresh(record)
+        return record
         # college = cls(
         #     college_code= college_code, 
         #     college_name= college_name
@@ -65,11 +75,13 @@ class Base (DeclarativeBase):
         # return college.to_dict()
 
     def update(self, session: Session, **kwargs):
-        record = self(**kwargs)
+        for field, value in kwargs.items():
+            if field not in self.__table__.columns:
+                raise ValueError(f"Unknown field for {type(self).__name__}: {field}")
+            setattr(self, field, value)
         session.commit()
         session.refresh(self)
-
-        return self 
+        return self
         # self.college_code = college_code
         # self.college_name = college_name
         # session.commit()

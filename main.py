@@ -64,7 +64,11 @@ Please enter the number only:''')
                                         updated_code = updated_code or selected_college.college_code
                                         updated_name = updated_name or selected_college.college_name
 
-                                        selected_college.update(session, updated_code, updated_name)
+                                        selected_college.update(
+                                            session,
+                                            college_code=updated_code,
+                                            college_name=updated_name,
+                                        )
 
                                         print("==================================================")
                                         print("College successfully updated!")
