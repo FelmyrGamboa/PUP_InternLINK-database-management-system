@@ -13,10 +13,11 @@ from .progress_report import ProgressReport
 from .requirements import Requirements
 from .student_submissons import StudentSubmissons
 from .students import Students
+from .section_assignments import SectionAssignments
 
 __all__ = [
     "Colleges", "Departments", "Programs", "Users", "Faculties",
     "Applications", "Companies", "CompanySupervisors", "Evaluations",
     "InternshipOpportunities", "InternshipPlacements", "ProgressReport",
-    "Requirements", "StudentSubmissons", "Students",
+    "Requirements", "StudentSubmissons", "Students", "SectionAssignments",
 ]

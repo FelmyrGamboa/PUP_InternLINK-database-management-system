@@ -1,7 +1,7 @@
 from datetime import date
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Date, Integer, String, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, Date, Integer, String, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
@@ -24,6 +24,9 @@ class Companies(Base):
     contact_email: Mapped[str] = mapped_column(String(100), nullable=False)
     moa_start: Mapped[date] = mapped_column(Date, nullable=False)
     moa_end: Mapped[date] = mapped_column(Date, nullable=False)
+    contact_no: Mapped[str | None] = mapped_column(String(20))
+    moa_file_path: Mapped[str | None] = mapped_column(String(255))
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("1"))
 
     supervisors: Mapped[list["CompanySupervisors"]] = relationship(back_populates="company")
     opportunities: Mapped[list["InternshipOpportunities"]] = relationship(back_populates="company")
