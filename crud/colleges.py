@@ -6,7 +6,7 @@ from schemas import CollegeCreate, CollegeUpdate
 
 
 # CREATE
-def create_college(db: Session, college: CollegeCreate):
+def create_college(db: Session, college: CollegeCreate) -> Colleges:
     db_college = Colleges(
         college_code=college.college_code,
         college_name=college.college_name
@@ -20,14 +20,14 @@ def create_college(db: Session, college: CollegeCreate):
 
 
 # READ ALL
-def get_colleges(db: Session):
+def get_colleges(db: Session) -> list[Colleges]:
     statement = select(Colleges).order_by(Colleges.college_code)
 
     return db.scalars(statement).all()
 
 
 # READ ONE
-def get_college(db: Session, college_code: str):
+def get_college(db: Session, college_code: str) -> Colleges | None:
     statement = select(Colleges).where(
         Colleges.college_code == college_code
     )
@@ -39,8 +39,8 @@ def get_college(db: Session, college_code: str):
 def update_college(
     db: Session,
     college_code: str,
-    college: CollegeUpdate
-):
+    college: CollegeUpdate,
+) -> Colleges | None:
     db_college = get_college(db, college_code)
 
     if not db_college:
@@ -58,7 +58,7 @@ def update_college(
 
 
 # DELETE
-def delete_college(db: Session, college_code: str):
+def delete_college(db: Session, college_code: str) -> Colleges | None:
     db_college = get_college(db, college_code)
 
     if not db_college:
