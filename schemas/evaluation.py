@@ -8,11 +8,11 @@ from pydantic import BaseModel, ConfigDict, Field
 class EvaluationBase(BaseModel):
     placement_id: int = Field(...)
     evaluator_id: int = Field(...)
-    evaluator_role: Literal['student', 'faculty', 'company', 'supervisor'] = Field(..., max_length=10, min_length=1)
-    evaluation_type: Literal['company', 'adviser'] = Field(..., max_length=7, min_length=1)
+    evaluator_role: Literal['student', 'faculty', 'company', 'supervisor'] | None = Field(None, max_length=10, min_length=1)
+    evaluation_type: Literal['company', 'adviser'] | None = Field(None, max_length=7, min_length=1)
     score: int = Field(...)
     comments: str | None = Field(None)
-    date_evaluated: date = Field(...)
+    date_evaluated: date | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

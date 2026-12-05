@@ -8,12 +8,12 @@ from pydantic import BaseModel, ConfigDict, Field
 class ApplicationBase(BaseModel):
     student_no: str = Field(..., max_length=12, min_length=1)
     opportunity_id: int = Field(...)
-    date_applied: date = Field(...)
-    application_status: Literal['accepted', 'pending', 'rejected', 'withdrawn'] = Field(..., max_length=9, min_length=1)
+    date_applied: date | None = Field(None)
+    application_status: Literal['accepted', 'pending', 'rejected', 'withdrawn'] | None = Field(None, max_length=9, min_length=1)
     decided_by: int | None = Field(None)
     decision_remarks: str | None = Field(None)
     decided_at: datetime | None = Field(None)
-    updated_at: datetime = Field(...)
+    updated_at: datetime | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

@@ -13,7 +13,7 @@ class CompanyBase(BaseModel):
     moa_end: date = Field(...)
     contact_no: str | None = Field(None, max_length=20)
     moa_file_path: str | None = Field(None, max_length=255)
-    is_active: bool = Field(...)
+    is_active: bool | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

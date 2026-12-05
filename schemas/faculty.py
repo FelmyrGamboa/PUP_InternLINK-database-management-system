@@ -7,9 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class FacultyBase(BaseModel):
     user_id: int = Field(...)
-    user_role: Literal['student', 'faculty', 'company', 'supervisor'] = Field(..., max_length=10, min_length=1)
+    user_role: Literal['student', 'faculty', 'company', 'supervisor'] | None = Field(None, max_length=10, min_length=1)
     department_code: str = Field(..., max_length=10, min_length=1)
-    is_coordinator: bool = Field(...)
+    is_coordinator: bool | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

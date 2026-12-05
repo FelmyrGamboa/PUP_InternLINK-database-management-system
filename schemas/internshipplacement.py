@@ -12,14 +12,14 @@ class InternshipPlacementBase(BaseModel):
     start_date: date = Field(...)
     end_date: date = Field(...)
     required_hours: int = Field(...)
-    placement_status: Literal['completed', 'active', 'terminated'] = Field(..., max_length=10, min_length=1)
+    placement_status: Literal['completed', 'active', 'terminated'] | None = Field(None, max_length=10, min_length=1)
     hours_approved_by: int | None = Field(None)
     hours_approved_at: datetime | None = Field(None)
     confirmed_by: str | None = Field(None, max_length=12)
     confirmed_at: datetime | None = Field(None)
     certificate_no: str | None = Field(None, max_length=50)
     date_issued: date | None = Field(None)
-    updated_at: datetime = Field(...)
+    updated_at: datetime | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

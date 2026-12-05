@@ -11,7 +11,7 @@ class SectionAssignmentBase(BaseModel):
     year_level: int = Field(...)
     section: str = Field(..., max_length=10, min_length=1)
     assigned_by: str | None = Field(None, max_length=12)
-    assigned_at: datetime = Field(...)
+    assigned_at: datetime | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

@@ -9,11 +9,11 @@ class StudentSubmissionBase(BaseModel):
     student_no: str = Field(..., max_length=12, min_length=1)
     requirement_id: int = Field(...)
     file_path: str = Field(..., max_length=255, min_length=1)
-    date_submitted: date = Field(...)
-    submission_status: Literal['pending', 'accepted', 'rejected'] = Field(..., max_length=8, min_length=1)
+    date_submitted: date | None = Field(None)
+    submission_status: Literal['pending', 'accepted', 'rejected'] | None = Field(None, max_length=8, min_length=1)
     remarks: str | None = Field(None)
     reviewed_by: str | None = Field(None, max_length=12)
-    updated_at: datetime = Field(...)
+    updated_at: datetime | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class StudentBase(BaseModel):
     user_id: int = Field(...)
-    user_role: Literal['student', 'faculty', 'company', 'supervisor'] = Field(..., max_length=10, min_length=1)
+    user_role: Literal['student', 'faculty', 'company', 'supervisor'] | None = Field(None, max_length=10, min_length=1)
     adviser_id: str | None = Field(None, max_length=12)
     program_code: str = Field(..., max_length=10, min_length=1)
     year_level: int = Field(...)

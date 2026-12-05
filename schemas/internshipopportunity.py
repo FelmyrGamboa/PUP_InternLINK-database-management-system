@@ -18,12 +18,12 @@ class InternshipOpportunityBase(BaseModel):
     slots: int = Field(...)
     required_hours: int | None = Field(None)
     location: str | None = Field(None, max_length=150)
-    work_mode: Literal['onsite', 'remote', 'hybrid'] = Field(..., max_length=6, min_length=1)
+    work_mode: Literal['onsite', 'remote', 'hybrid'] | None = Field(None, max_length=6, min_length=1)
     target_programs: dict[str, Any] | None = Field(None)
     application_deadline: date | None = Field(None)
-    opp_status: Literal['pending_company', 'pending_coordinator', 'approved', 'active', 'filled', 'deactivated', 'rejected'] = Field(..., max_length=19, min_length=1)
-    created_at: datetime = Field(...)
-    updated_at: datetime = Field(...)
+    opp_status: Literal['pending_company', 'pending_coordinator', 'approved', 'active', 'filled', 'deactivated', 'rejected'] | None = Field(None, max_length=19, min_length=1)
+    created_at: datetime | None = Field(None)
+    updated_at: datetime | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 

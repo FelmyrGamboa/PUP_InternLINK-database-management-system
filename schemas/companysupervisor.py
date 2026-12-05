@@ -7,13 +7,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class CompanySupervisorBase(BaseModel):
     user_id: int = Field(...)
-    user_role: Literal['student', 'faculty', 'company', 'supervisor'] = Field(..., max_length=10, min_length=1)
+    user_role: Literal['student', 'faculty', 'company', 'supervisor'] | None = Field(None, max_length=10, min_length=1)
     company_id: int = Field(...)
     first_name: str = Field(..., max_length=100, min_length=1)
     last_name: str = Field(..., max_length=100, min_length=1)
     company_position: str = Field(..., max_length=100, min_length=1)
     company_department: str = Field(..., max_length=100, min_length=1)
-    is_active: bool = Field(...)
+    is_active: bool | None = Field(None)
 
     model_config = ConfigDict(extra="forbid")
 
