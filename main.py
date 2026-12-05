@@ -1,5 +1,22 @@
 from fastapi import FastAPI
-from routers import colleges
+from routers import (
+    applications,
+    colleges,
+    companies,
+    company_supervisors,
+    departments,
+    evaluations,
+    faculties,
+    internship_opportunities,
+    internship_placements,
+    progress_reports,
+    programs,
+    requirements,
+    section_assignments,
+    student_submissions,
+    students,
+    users,
+)
 import uvicorn 
 
 app = FastAPI(
@@ -7,8 +24,25 @@ app = FastAPI(
     description="Backend API for the PUP InternLINK System",
     version="1.0.0")
 
-# for adding routers needed
-app.include_router(colleges.router)
+for api_router in (
+    colleges.router,
+    applications.router,
+    companies.router,
+    company_supervisors.router,
+    departments.router,
+    evaluations.router,
+    faculties.router,
+    internship_opportunities.router,
+    internship_placements.router,
+    progress_reports.router,
+    programs.router,
+    requirements.router,
+    section_assignments.router,
+    students.router,
+    student_submissions.router,
+    users.router,
+):
+    app.include_router(api_router)
 
 @app.get("/")
 def root():
