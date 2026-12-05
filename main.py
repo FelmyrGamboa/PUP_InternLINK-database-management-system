@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from routers import colleges
 import uvicorn 
 
 app = FastAPI(
@@ -7,6 +8,7 @@ app = FastAPI(
     version="1.0.0")
 
 # for adding routers needed
+app.include_router(colleges.router)
 
 @app.get("/")
 def root():

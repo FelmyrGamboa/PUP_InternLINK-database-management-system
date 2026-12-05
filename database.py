@@ -13,86 +13,96 @@ DB_HOST = os.getenv("DB_HOST")
 DB_PORT = os.getenv("DB_PORT")
 DB_NAME = os.getenv("DB_NAME")
 
-# DATABASE_URL = (
-#     f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}"
-#     f"@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
-# )
 DATABASE_URL = os.environ["DATABASE_URL"]
 
 engine = create_engine(DATABASE_URL, echo=False)
 session_local = sessionmaker(bind=engine)
 
-class Base (DeclarativeBase): 
+class Base(DeclarativeBase): 
+    pass
 
-    @classmethod 
-    def get_all(cls, session: Session):
-        return session.scalars(select(cls)).all()
-        # colleges = session.scalars(select(cls)).all()
-        # return [
-        #     college.to_dict()
-        #     for college in colleges
-        # ]
+def get_db():
+    db = session_local()
+    try:
+        yield db
+    finally:
+        db.close()
 
-    @classmethod
-    def get_by_code(cls, session: Session, college_code: str):
-        # Kept for the existing college CRUD flow. For other models, use
-        # get_by_primary_key() so callers do not need a college-specific field.
-        return cls.get_by_primary_key(session, college_code)
+# DATABASE_URL = (
+#     f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}"
+#     f"@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
+# )
+# class Base (DeclarativeBase): 
 
-    @classmethod
-    def get_by_primary_key(cls, session: Session, value):
-        primary_key = cls.__mapper__.primary_key
-        if len(primary_key) != 1:
-            raise ValueError(f"{cls.__name__} has a composite primary key")
-        return session.scalars(select(cls).where(primary_key[0] == value)).first()
-        # selected_college = selected_college = session.scalars(
-        #     select(cls).where(cls.college_code == college_code)
-        # ).first()
+#     @classmethod 
+#     def get_all(cls, session: Session):
+#         return session.scalars(select(cls)).all()
+#         # colleges = session.scalars(select(cls)).all()
+#         # return [
+#         #     college.to_dict()
+#         #     for college in colleges
+#         # ]
 
-        # if selected_college is None: 
-        #     return None
+#     @classmethod
+#     def get_by_code(cls, session: Session, college_code: str):
+#         # Kept for the existing college CRUD flow. For other models, use
+#         # get_by_primary_key() so callers do not need a college-specific field.
+#         return cls.get_by_primary_key(session, college_code)
 
-        # # return selected_college.to_dict()
-        # return selected_college
+#     @classmethod
+#     def get_by_primary_key(cls, session: Session, value):
+#         primary_key = cls.__mapper__.primary_key
+#         if len(primary_key) != 1:
+#             raise ValueError(f"{cls.__name__} has a composite primary key")
+#         return session.scalars(select(cls).where(primary_key[0] == value)).first()
+#         # selected_college = selected_college = session.scalars(
+#         #     select(cls).where(cls.college_code == college_code)
+#         # ).first()
 
-    @classmethod 
-    def create(cls, session: Session, **kwargs):
-        record = cls(**kwargs)
+#         # if selected_college is None: 
+#         #     return None
 
-        session.add(record)
-        session.commit()
-        session.refresh(record)
-        return record
-        # college = cls(
-        #     college_code= college_code, 
-        #     college_name= college_name
-        # )
+#         # # return selected_college.to_dict()
+#         # return selected_college
 
-        # session.add(college)
-        # session.commit()
-        # session.refresh(college)
+#     @classmethod 
+#     def create(cls, session: Session, **kwargs):
+#         record = cls(**kwargs)
 
-        # return college.to_dict()
+#         session.add(record)
+#         session.commit()
+#         session.refresh(record)
+#         return record
+#         # college = cls(
+#         #     college_code= college_code, 
+#         #     college_name= college_name
+#         # )
 
-    def update(self, session: Session, **kwargs):
-        for field, value in kwargs.items():
-            if field not in self.__table__.columns:
-                raise ValueError(f"Unknown field for {type(self).__name__}: {field}")
-            setattr(self, field, value)
-        session.commit()
-        session.refresh(self)
-        return self
-        # self.college_code = college_code
-        # self.college_name = college_name
-        # session.commit()
-        # session.refresh(self)
+#         # session.add(college)
+#         # session.commit()
+#         # session.refresh(college)
 
-    def delete(self, session: Session):
-        session.delete(self)
-        session.commit()
+#         # return college.to_dict()
 
-    def to_dict(self):
-        return {
-            column.name: getattr(self, column.name)
-            for column in self.__table__.columns
-        }
+#     def update(self, session: Session, **kwargs):
+#         for field, value in kwargs.items():
+#             if field not in self.__table__.columns:
+#                 raise ValueError(f"Unknown field for {type(self).__name__}: {field}")
+#             setattr(self, field, value)
+#         session.commit()
+#         session.refresh(self)
+#         return self
+#         # self.college_code = college_code
+#         # self.college_name = college_name
+#         # session.commit()
+#         # session.refresh(self)
+
+#     def delete(self, session: Session):
+#         session.delete(self)
+#         session.commit()
+
+#     def to_dict(self):
+#         return {
+#             column.name: getattr(self, column.name)
+#             for column in self.__table__.columns
+#         }
