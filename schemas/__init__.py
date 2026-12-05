@@ -1,13 +1,67 @@
-from .colleges import (
-    CollegeBase,
-    CollegeCreate,
-    CollegeResponse,
-    CollegeUpdate,
-)
+from .application import ApplicationBase
+from .application import ApplicationCreate
+from .application import ApplicationUpdate
+from .application import ApplicationResponse
+from .colleges import CollegeBase
+from .colleges import CollegeCreate
+from .colleges import CollegeUpdate
+from .colleges import CollegeResponse
+from .company import CompanyBase
+from .company import CompanyCreate
+from .company import CompanyUpdate
+from .company import CompanyResponse
+from .companysupervisor import CompanySupervisorBase
+from .companysupervisor import CompanySupervisorCreate
+from .companysupervisor import CompanySupervisorUpdate
+from .companysupervisor import CompanySupervisorResponse
+from .department import DepartmentBase
+from .department import DepartmentCreate
+from .department import DepartmentUpdate
+from .department import DepartmentResponse
+from .evaluation import EvaluationBase
+from .evaluation import EvaluationCreate
+from .evaluation import EvaluationUpdate
+from .evaluation import EvaluationResponse
+from .faculty import FacultyBase
+from .faculty import FacultyCreate
+from .faculty import FacultyUpdate
+from .faculty import FacultyResponse
+from .internshipopportunity import InternshipOpportunityBase
+from .internshipopportunity import InternshipOpportunityCreate
+from .internshipopportunity import InternshipOpportunityUpdate
+from .internshipopportunity import InternshipOpportunityResponse
+from .internshipplacement import InternshipPlacementBase
+from .internshipplacement import InternshipPlacementCreate
+from .internshipplacement import InternshipPlacementUpdate
+from .internshipplacement import InternshipPlacementResponse
+from .progressreport import ProgressReportBase
+from .progressreport import ProgressReportCreate
+from .progressreport import ProgressReportUpdate
+from .progressreport import ProgressReportResponse
+from .program import ProgramBase
+from .program import ProgramCreate
+from .program import ProgramUpdate
+from .program import ProgramResponse
+from .requirement import RequirementBase
+from .requirement import RequirementCreate
+from .requirement import RequirementUpdate
+from .requirement import RequirementResponse
+from .sectionassignment import SectionAssignmentBase
+from .sectionassignment import SectionAssignmentCreate
+from .sectionassignment import SectionAssignmentUpdate
+from .sectionassignment import SectionAssignmentResponse
+from .student import StudentBase
+from .student import StudentCreate
+from .student import StudentUpdate
+from .student import StudentResponse
+from .studentsubmission import StudentSubmissionBase
+from .studentsubmission import StudentSubmissionCreate
+from .studentsubmission import StudentSubmissionUpdate
+from .studentsubmission import StudentSubmissionResponse
+from .user import UserBase
+from .user import UserCreate
+from .user import UserUpdate
+from .user import UserResponse
 
-__all__ = [
-    "CollegeBase",
-    "CollegeCreate",
-    "CollegeResponse",
-    "CollegeUpdate",
-]
+__all__ = ['ApplicationBase', 'ApplicationCreate', 'ApplicationUpdate', 'ApplicationResponse', 'CollegeBase', 'CollegeCreate', 'CollegeUpdate', 'CollegeResponse', 'CompanyBase', 'CompanyCreate', 'CompanyUpdate', 'CompanyResponse', 'CompanySupervisorBase', 'CompanySupervisorCreate', 'CompanySupervisorUpdate', 'CompanySupervisorResponse', 'DepartmentBase', 'DepartmentCreate', 'DepartmentUpdate', 'DepartmentResponse', 'EvaluationBase', 'EvaluationCreate', 'EvaluationUpdate', 'EvaluationResponse', 'FacultyBase', 'FacultyCreate', 'FacultyUpdate', 'FacultyResponse', 'InternshipOpportunityBase', 'InternshipOpportunityCreate', 'InternshipOpportunityUpdate', 'InternshipOpportunityResponse', 'InternshipPlacementBase', 'InternshipPlacementCreate', 'InternshipPlacementUpdate', 'InternshipPlacementResponse', 'ProgressReportBase', 'ProgressReportCreate', 'ProgressReportUpdate', 'ProgressReportResponse', 'ProgramBase', 'ProgramCreate', 'ProgramUpdate', 'ProgramResponse', 'RequirementBase', 'RequirementCreate', 'RequirementUpdate', 'RequirementResponse', 'SectionAssignmentBase', 'SectionAssignmentCreate', 'SectionAssignmentUpdate', 'SectionAssignmentResponse', 'StudentBase', 'StudentCreate', 'StudentUpdate', 'StudentResponse', 'StudentSubmissionBase', 'StudentSubmissionCreate', 'StudentSubmissionUpdate', 'StudentSubmissionResponse', 'UserBase', 'UserCreate', 'UserUpdate', 'UserResponse']
+
